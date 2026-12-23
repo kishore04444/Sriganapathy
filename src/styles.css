@@ -193,9 +193,9 @@ h3{font-weight:700;font-size:26px;line-height:1.15}
 
 .footer{background:var(--ink);color:var(--paper);padding:clamp(56px,7vw,104px) var(--gutter) 32px}
 .footer-name{display:flex;align-items:center;gap:clamp(16px,3vw,48px);color:var(--ripe)}
-.footer-name p{font-size:clamp(50px,13.6vw,236px);line-height:.86;text-transform:uppercase;letter-spacing:-.03em}
-.footer-name img{width:clamp(72px,13vw,210px);height:auto}
-:lang(ta) .footer-name p{font-size:clamp(44px,11vw,190px)}
+.footer-name p{font-size:clamp(44px,12.2vw,220px);line-height:.86;text-transform:uppercase;letter-spacing:-.03em}
+.footer-name img{width:clamp(110px,19vw,320px);height:auto}
+:lang(ta) .footer-name p{font-size:clamp(36px,9.6vw,170px)}
 .footer-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gutter);margin:clamp(44px,6vw,88px) 0 48px}
 .footer-row>p{max-width:36ch}
 .footer nav{display:grid;gap:4px;align-content:start}
@@ -248,3 +248,7 @@ h3{font-weight:700;font-size:26px;line-height:1.15}
 @media(max-width:560px){.variety-ask{font-size:0;gap:0}.variety-ask svg{width:26px;height:26px}.brand small{font-size:13px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 @media(max-width:380px){.header{gap:8px}.brand{gap:8px}.brand img{width:38px;height:38px}.brand b{font-size:18px}.brand small{font-size:11px}:lang(ta) .brand small{font-size:10px}.lang{font-size:14px}.menu-toggle{margin-right:-10px}}
+@media(min-width:1181px) and (max-width:1750px){:lang(ta) .hero-name{font-size:18px}:lang(ta) .hero-name span{max-width:165px}}
+@media(max-width:480px){:lang(ta) .header{gap:8px}:lang(ta) .brand{gap:8px}:lang(ta) .brand img{width:40px;height:40px}:lang(ta) .brand b{font-size:18px}:lang(ta) .brand small{font-size:11px}:lang(ta) .menu-toggle{margin-right:-10px}}
+@media(max-width:380px){:lang(ta) .brand small{font-size:10px}}
+@media(max-width:340px){.hero-name{font-size:12px}.hero-name .ganapathy-mark{width:62px;height:62px}.hero-name span{max-width:96px}:lang(ta) .brand small{font-size:9px}}

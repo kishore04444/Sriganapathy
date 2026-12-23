@@ -35,3 +35,4 @@ h1{font-size:clamp(52px,7.4vw,124px);font-weight:800;font-stretch:75%;line-heigh
 .footer a{text-decoration:underline;text-underline-offset:4px}
 @media(max-width:900px){.lead{grid-template-columns:minmax(0,1fr);min-height:0}.lead>img{height:52svh}}
 @media(max-width:560px){.header-call{display:none}}
+@media(max-width:560px){.header{gap:10px}.brand{gap:8px}.brand small{font-size:12px;white-space:nowrap}}

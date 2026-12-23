@@ -8,7 +8,7 @@ export function Hero({ t, jump }) {
     <section className="hero" id="top">
       <Photo name="hero-banana" large className="hero-photo" sizes="(max-width: 900px) 130vw, 75vw" width="2000" height="2000" fetchPriority="high" alt="" />
       <div className="hero-body">
-        <p className="hero-name"><GanapathyMark size={96} alt={t.labels.vinayagarAlt} /><span>{t.brand}<br />{t.tagline}</span></p>
+        <p className="hero-name"><GanapathyMark size={112} alt={t.labels.vinayagarAlt} /><span>{t.brand}<br />{t.tagline}</span></p>
         <h1>{t.heroPoster.map((line) => <span className="line" key={line}><span>{line} </span></span>)}</h1>
         <div className="hero-foot">
           <p>{t.heroText}</p>
