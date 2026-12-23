@@ -8,7 +8,8 @@ inject();
 injectSpeedInsights();
 
 const root = document.getElementById('root');
-const lang = localStorage.getItem('sg-lang') === 'ta' ? 'ta' : 'en';
-// The prerendered page is English, so Tamil visitors get a fresh render instead of a mismatched hydration.
-if (root.hasChildNodes() && lang === 'en') hydrateRoot(root, <App />);
+const tamilPage = /^\/ta(\/|$)/.test(window.location.pathname);
+const lang = tamilPage || localStorage.getItem('sg-lang') === 'ta' ? 'ta' : 'en';
+// A returning Tamil visitor on the English address gets a fresh render instead of a mismatched hydration.
+if (root.hasChildNodes() && (lang === 'ta') === tamilPage) hydrateRoot(root, <App initialLang={lang} />);
 else createRoot(root).render(<App initialLang={lang} />);

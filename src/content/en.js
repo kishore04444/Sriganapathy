@@ -1,4 +1,8 @@
 export const en = {
+  meta: {
+    title: 'Sri Ganapathy Banana Commission Mundy | Banana Wholesale in Coimbatore',
+    description: 'Banana commission mundy and wholesale in New Siddhapudur, Coimbatore. Nendran, Poovan, Rasthali, Robusta, Karpooravalli, red and raw banana. Call +91 98424 66544.',
+  },
   brand: 'Sri Ganapathy', tagline: 'Banana Commission Mundy',
   nav: [['about', 'About'], ['farmers', 'Farmers'], ['buyers', 'Buyers'], ['products', 'Varieties'], ['facilities', 'Ripening'], ['institutions', 'Institutions'], ['contact', 'Contact']],
   labels: {

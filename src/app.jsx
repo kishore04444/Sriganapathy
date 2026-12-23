@@ -24,10 +24,10 @@ export function App({ initialLang = 'en' }) {
   const mainRef = useRef(null);
   const t = lang === 'en' ? en : ta;
 
-  useEffect(() => { document.documentElement.lang = lang; }, [lang]);
+  useEffect(() => { document.documentElement.lang = lang; document.title = t.meta.title; }, [lang, t]);
   usePageMotion(mainRef, lang);
 
-  const changeLang = (next) => { localStorage.setItem('sg-lang', next); setLang(next); };
+  const changeLang = (next) => { localStorage.setItem('sg-lang', next); window.history.replaceState(null, '', next === 'ta' ? '/ta/' : '/'); setLang(next); };
   const jump = (type) => { setEnquiry(type); document.querySelector('#contact').scrollIntoView(); };
 
   return (
