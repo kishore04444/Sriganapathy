@@ -2,8 +2,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
-
-export const prefersReducedMotion = () =>
-  typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Finish animations on time even when frames are slow, so content never lingers half-visible.
+gsap.ticker.lagSmoothing(0);
 
 export { gsap, ScrollTrigger };

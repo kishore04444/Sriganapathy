@@ -1,14 +1,44 @@
-import { useEffect, useRef, useState } from 'react';
-import { Leaf } from 'lucide-react';
+import { useEffect, useRef } from 'react';
+import { gsap } from '../lib/gsap';
+
+const RIPENING = ['#8fbf45', '#c6cf43', '#ffd92e'];
+
 export function Journey({ t }) {
-  const [active, setActive] = useState(0);
-  const refs = useRef([]);
+  const rootRef = useRef(null);
+  const trackRef = useRef(null);
+
   useEffect(() => {
-    const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
-      if (entry.isIntersecting) setActive(Number(entry.target.dataset.step));
-    }), { rootMargin: '-30% 0px -45% 0px', threshold: 0 });
-    refs.current.forEach((item) => item && observer.observe(item));
-    return () => observer.disconnect();
-  }, []);
-  return <section className="journey section" aria-labelledby="journey-title"><div className="section-heading"><div><div className="eyebrow light">{t.journeyKicker}</div><h2 id="journey-title">{t.journeyTitle}</h2></div><div className="journey-counter" aria-live="polite">{String(active + 1).padStart(2, '0')} / {String(t.journey.length).padStart(2, '0')}</div></div><div className="journey-grid" style={{ '--journey-progress': `${(active / (t.journey.length - 1)) * 100}%` }}>{t.journey.map(([number, title, text], i) => <article ref={(element) => { refs.current[i] = element; }} data-step={i} className={i === active ? 'active' : ''} tabIndex="0" key={number}><span>{number}</span><div className="journey-dot"><Leaf size={15} /></div><h3>{title}</h3><p>{text}</p></article>)}</div></section>;
+    const root = rootRef.current;
+    const track = trackRef.current;
+    const media = gsap.matchMedia();
+    media.add('(min-width: 901px) and (min-height: 600px) and (prefers-reduced-motion: no-preference)', () => {
+      root.classList.add('is-pinned');
+      const distance = () => track.scrollWidth - root.clientWidth;
+      const timeline = gsap.timeline({
+        defaults: { ease: 'none' },
+        scrollTrigger: { trigger: root, start: 'top top', end: () => `+=${distance()}`, pin: true, scrub: true, invalidateOnRefresh: true },
+      });
+      timeline.to(track, { x: () => -distance(), duration: 2 }, 0);
+      timeline.fromTo(root, { backgroundColor: RIPENING[0] }, { backgroundColor: RIPENING[1], duration: 1 }, 0);
+      timeline.to(root, { backgroundColor: RIPENING[2], duration: 1 }, 1);
+      return () => root.classList.remove('is-pinned');
+    });
+    media.add('(max-width: 900px), (max-height: 599px)', () => {
+      gsap.timeline({ defaults: { ease: 'none', duration: 1 }, scrollTrigger: { trigger: root, start: 'top 40%', end: 'bottom 80%', scrub: true } })
+        .fromTo(root, { backgroundColor: RIPENING[0] }, { backgroundColor: RIPENING[1] })
+        .to(root, { backgroundColor: RIPENING[2] });
+    });
+    return () => media.revert();
+  }, [t]);
+
+  return (
+    <section className="journey" ref={rootRef} aria-labelledby="journey-title">
+      <h2 id="journey-title">{t.journeyTitle}</h2>
+      <ol className="journey-track" ref={trackRef}>
+        {t.journey.map(([title, text], i) => (
+          <li key={title}><span className="step" aria-hidden="true">{i + 1}</span><h3>{title}</h3><p>{text}</p></li>
+        ))}
+      </ol>
+    </section>
+  );
 }

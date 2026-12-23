@@ -1,4 +1,13 @@
-import { ArrowUpRight } from 'lucide-react';
+import { Photo } from './Photo';
+
 export function Story({ t }) {
-  return <section className="story section" id="about"><div className="story-copy"><div className="eyebrow">{t.storyKicker}</div><h2>{t.storyTitle}</h2><p>{t.storyText}</p><a className="arrow-link" href="#contact">{t.labels.talkToTeam} <ArrowUpRight size={16} /></a></div><div className="story-photo"><img src="/images/plantation-banana-1200.webp" srcSet="/images/plantation-banana-480.webp 480w, /images/plantation-banana-800.webp 800w, /images/plantation-banana-1200.webp 1200w" sizes="(max-width: 900px) 100vw, 45vw" width="1200" height="840" loading="lazy" alt={t.labels.farmAlt} /><span>{t.labels.talkToTeam}</span></div></section>;
+  return (
+    <section className="story" id="about">
+      <div className="story-photo"><Photo name="hot-ripening" large data-parallax width="2000" height="1500" loading="lazy" alt={t.labels.greenAlt} /></div>
+      <div className="story-copy">
+        <h2>{t.storyTitle}</h2>
+        <p>{t.storyText}</p>
+      </div>
+    </section>
+  );
 }
