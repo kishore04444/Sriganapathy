@@ -10,7 +10,7 @@ export function Footer({ t }) {
         <nav aria-label={t.labels.services}>{services.map(([href, label]) => <a key={href} href={href}>{label}</a>)}</nav>
         <p><a href={maps} target="_blank" rel="noreferrer">{address}</a><br /><a href={`tel:${phone}`}>{phoneLabel}</a></p>
       </div>
-      <small>© {new Date().getFullYear()} Sri Ganapathy Banana Commission Mundy</small>
+      <small>© {new Date().getFullYear()} Sri Ganapathy Banana Commission Mundy (Sri Ganapathy Vazhakkai Commission Mundy)</small>
     </footer>
   );
 }
