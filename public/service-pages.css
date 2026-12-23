@@ -1,5 +1,6 @@
 @font-face{font-family:'Anek';src:url('/fonts/anek-latin.woff2') format('woff2');font-weight:100 800;font-stretch:75% 125%;font-display:swap;unicode-range:U+0000-00FF,U+2000-200B,U+2010-206F}
-@font-face{font-family:'Anek';src:url('/fonts/anek-tamil.woff2') format('woff2');font-weight:100 800;font-display:swap;unicode-range:U+0964-0965,U+0B82-0BFA,U+200C-200D,U+20B9,U+25CC}
+@font-face{font-family:'Anek';src:url('/fonts/anek-tamil-text.woff2') format('woff2');font-weight:100 800;font-stretch:75% 125%;font-display:swap;unicode-range:U+0964-0965,U+0B82-0BFA,U+200C-200D,U+20B9,U+25CC}
+@font-face{font-family:'Anek Narrow';src:url('/fonts/anek-tamil-narrow.woff2') format('woff2');font-weight:600 800;font-display:swap;unicode-range:U+0964-0965,U+0B82-0BFA,U+200C-200D,U+20B9,U+25CC}
 :root{--ink:#0f3322;--ripe:#ffd92e;--paper:#fffdf4;--gutter:clamp(20px,5vw,80px)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--ripe);color:var(--ink);font:450 18px/1.55 'Anek','Nirmala UI',system-ui,sans-serif}
@@ -21,7 +22,9 @@ img{display:block}
 .lead>img{width:100%;height:100%;max-height:calc(100svh - 80px);object-fit:cover}
 .lead-copy{padding:clamp(40px,5vw,80px) var(--gutter);display:grid;gap:28px;align-content:end;justify-items:start}
 h1{font-size:clamp(52px,7.4vw,124px);font-weight:800;font-stretch:75%;line-height:.9;letter-spacing:-.015em;overflow-wrap:break-word}
-:lang(ta) h1{font-size:clamp(34px,4.2vw,68px);line-height:1.16;letter-spacing:0}
+:lang(ta) :is(h1,.brand,.more a){font-family:'Anek Narrow','Anek','Nirmala UI',sans-serif}
+:lang(ta) h1{font-size:min(clamp(36px,4.6vw,76px),8.5svh);line-height:1.2;letter-spacing:0}
+:lang(ta) .more a{line-height:1.25}
 .lead p{font-size:21px;max-width:38ch}
 .actions{display:flex;flex-wrap:wrap;gap:12px}
 .button{display:flex;align-items:center;min-height:56px;padding:10px 26px;border:2px solid var(--ink);font-weight:700}
